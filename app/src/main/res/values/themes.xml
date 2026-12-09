@@ -1,0 +1,41 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="Base.Theme.CareerPilotAI"
+        parent="Theme.Material3.DayNight.NoActionBar">
+
+        <item name="colorPrimary">@color/cp_primary</item>
+        <item name="colorPrimaryContainer">@color/cp_primary_light</item>
+        <item name="colorSecondary">@color/cp_primary</item>
+
+        <item name="android:colorAccent">@color/cp_primary</item>
+        <item name="android:fontFamily">sans-serif</item>
+
+        <item name="android:statusBarColor">@color/cp_background</item>
+        <item name="android:navigationBarColor">@color/cp_surface</item>
+
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar" tools:targetApi="27">true</item>
+
+        <item name="android:windowBackground">@color/cp_background</item>
+    </style>
+
+
+    <style name="Theme.CareerPilotAI.Starting"
+        parent="Theme.SplashScreen">
+
+        <item name="windowSplashScreenBackground">
+            #6941C6
+        </item>
+
+        <item name="windowSplashScreenAnimatedIcon">
+            @drawable/ic_careerpilot_logo
+        </item>
+
+        <item name="postSplashScreenTheme">
+            @style/Theme.CareerPilotAI
+        </item>
+
+    </style>
+
+    <style name="Theme.CareerPilotAI" parent="Base.Theme.CareerPilotAI" />
+</resources>

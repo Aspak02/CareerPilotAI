@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="center"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+
+    <!--Illustration Container-->
+    <!-- Illustration Container -->
+    <FrameLayout
+        android:layout_width="240dp"
+        android:layout_height="250dp"
+        android:layout_marginBottom="36dp"
+        android:background="@drawable/bg_onboarding_illustration">
+
+        <TextView
+            android:id="@+id/txtIllustration"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="🚀"
+            android:textSize="92sp" />
+
+    </FrameLayout>
+
+    <!-- Heading -->
+    <TextView
+        android:id="@+id/txtTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:textColor="@color/cp_text_primary"
+        android:textSize="27sp"
+        android:textStyle="bold"
+        android:lineSpacingExtra="4dp" />
+
+    <!-- Description -->
+    <TextView
+        android:id="@+id/txtDescription"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:textColor="@color/cp_text_secondary"
+        android:textSize="15sp"
+        android:lineSpacingExtra="6dp" />
+
+</LinearLayout>

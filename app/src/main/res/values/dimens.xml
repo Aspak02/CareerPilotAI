@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <dimen name="cp_spacing_xs">4dp</dimen>
+    <dimen name="cp_spacing_sm">8dp</dimen>
+    <dimen name="cp_spacing_md">16dp</dimen>
+    <dimen name="cp_spacing_lg">24dp</dimen>
+    <dimen name="cp_spacing_xl">32dp</dimen>
+
+    <dimen name="cp_card_radius">16dp</dimen>
+    <dimen name="cp_card_height">52dp</dimen>
+    <dimen name="cp_card_padding">20dp</dimen>
+</resources>

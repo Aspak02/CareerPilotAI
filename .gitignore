@@ -1,0 +1,33 @@
+# Android / Gradle / IDE
+*.iml
+.gradle/
+/local.properties
+/.idea/caches/
+/.idea/libraries/
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build/
+/app/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+
+# Secrets, Firebase credentials, and signing keys
+.env
+.env.*
+!.env.example
+*.jks
+*.keystore
+*firebase-adminsdk*.json
+service-account*.json
+app/google-services.json
+
+# Backend (Node.js)
+backend/node_modules/
+backend/private-uploads/
+backend/coverage/
+backend/dist/
+npm-debug.log*
