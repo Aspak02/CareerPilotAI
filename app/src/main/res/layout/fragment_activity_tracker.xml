@@ -20,16 +20,6 @@
             android:text="@string/tracker_title"
             android:textAppearance="@style/TextAppearance.CareerPilot.Headline"
             android:textSize="22sp" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_badge_demo"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:text="@string/badge_sample_preview"
-            android:textAppearance="@style/TextAppearance.CareerPilot.LabelBadge"
-            android:textColor="@color/cp_warning_text" />
     </LinearLayout>
 
     <TextView
@@ -75,6 +65,13 @@
                 android:text="@string/status_applied" />
 
             <com.google.android.material.chip.Chip
+                android:id="@+id/chipStatusAssessment"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/status_assessment" />
+
+            <com.google.android.material.chip.Chip
                 android:id="@+id/chipStatusInterview"
                 style="@style/Widget.Material3.Chip.Filter"
                 android:layout_width="wrap_content"
@@ -87,8 +84,29 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/status_offer" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStatusRejected"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/status_rejected" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipStatusWithdrawn"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/status_withdrawn" />
         </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
+
+    <include
+        android:id="@+id/includeOffline"
+        layout="@layout/view_offline_banner"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/cp_spacing_sm" />
 
     <include
         android:id="@+id/includeLoading"
@@ -126,4 +144,3 @@
         android:layout_marginTop="@dimen/cp_spacing_sm"
         android:text="@string/tracker_add_button" />
 </LinearLayout>
-

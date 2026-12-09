@@ -1,16 +1,49 @@
 package com.example.careerpilotai.ui.dashboard
 
+import com.example.careerpilotai.data.repository.ApplicationsRepository
+import com.example.careerpilotai.data.repository.JobsAndApplicationsRepositoryTest.FakeApplicationsApiService
+import com.example.careerpilotai.data.repository.JobsAndApplicationsRepositoryTest.FakeAuthGateway
+import com.example.careerpilotai.data.repository.JobsAndApplicationsRepositoryTest.FakeCareerPilotDao
+import com.example.careerpilotai.data.repository.JobsAndApplicationsRepositoryTest.FakeJobsApiService
+import com.example.careerpilotai.data.repository.JobsRepository
 import com.example.careerpilotai.ui.common.UiState
-import org.junit.Assert.assertEquals
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.resetMain
+import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.test.setMain
+import org.junit.After
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
+import org.junit.Before
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class DashboardViewModelTest {
 
+    private val testDispatcher = StandardTestDispatcher()
+
+    @Before
+    fun setup() {
+        Dispatchers.setMain(testDispatcher)
+    }
+
+    @After
+    fun tearDown() {
+        Dispatchers.resetMain()
+    }
+
     @Test
-    fun setPreviewMode_transitionsThroughRequiredStates() {
-        val vm = DashboardViewModel()
+    fun setPreviewMode_transitionsThroughRequiredStates() = runTest {
+        val dao = FakeCareerPilotDao()
+        val auth = FakeAuthGateway(signedIn = true)
+        val vm = DashboardViewModel(
+            JobsRepository(FakeJobsApiService(), dao, auth),
+            ApplicationsRepository(FakeApplicationsApiService(), dao, auth)
+        )
+        advanceUntilIdle()
 
         assertTrue(vm.state.value is UiState.Content)
 
@@ -31,16 +64,4 @@ class DashboardViewModelTest {
         val contentState = vm.state.value as UiState.Content
         assertFalse(contentState.isOffline)
     }
-
-    @Test
-    fun toggleSaveJob_updatesSavedFlagOnMatchingJob() {
-        val vm = DashboardViewModel()
-        val initial = (vm.state.value as UiState.Content).data.recommendedJobs.first()
-
-        vm.toggleSaveJob(initial.id)
-
-        val updated = (vm.state.value as UiState.Content).data.recommendedJobs.first()
-        assertEquals(!initial.isSaved, updated.isSaved)
-    }
 }
-

@@ -2,6 +2,7 @@ import { ApiError } from '../utils/apiError.js';
 
 /**
  * Validates req.body, req.query, or req.params against a Zod schema.
+ * Stores parsed output in req.validated[source] (Express 5 makes req.query getter-only).
  */
 export function validate(schema, source = 'body') {
   return (req, _res, next) => {
@@ -17,8 +18,13 @@ export function validate(schema, source = 'body') {
       return next(ApiError.badRequest('Check submitted fields.', fields));
     }
 
-    req[source] = parsed.data;
+    req.validated = {
+      ...(req.validated || {}),
+      [source]: parsed.data
+    };
+    if (source === 'body') {
+      req.body = parsed.data;
+    }
     return next();
   };
 }
-

@@ -90,22 +90,48 @@
     <string name="explore_title">Explore Opportunities</string>
     <string name="explore_search_hint">Search title, company, or skill</string>
     <string name="filter_all">All</string>
+    <string name="filter_saved">Saved</string>
     <string name="filter_internship">Internship</string>
     <string name="filter_full_time">Full-time</string>
     <string name="filter_remote">Remote</string>
     <string name="job_save">Save job</string>
     <string name="job_saved">Saved</string>
-    <string name="job_detail_coming_soon">Job detail view &amp; verified external link handling arrive in Phase 4.</string>
+    <string name="job_source_format">Source: %1$s</string>
+    <string name="job_open_apply_link">Open External Apply Link</string>
+    <string name="job_external_disclaimer">Opening an external link does not mean CareerPilot submitted an application. Track your submission manually in My Activity.</string>
+    <string name="job_invalid_apply_url">No verified external apply link is available for this listing.</string>
+    <string name="job_track_shortcut">Track in My Activity</string>
+    <string name="job_tracked_toast">Added to My Activity tracker.</string>
 
     <!-- Activity Tracker -->
     <string name="tracker_title">My Activity</string>
     <string name="tracker_subtitle">Manual application tracker — opening an external link never counts as submitting an application.</string>
-    <string name="tracker_add_button">Add Manual Application (Phase 4)</string>
-    <string name="tracker_add_notice">Manual application creation and Room caching will be implemented in Phase 4.</string>
+    <string name="tracker_add_button">Add Manual Application</string>
+    <string name="tracker_create_title">Add Application</string>
+    <string name="tracker_edit_title">Edit Application</string>
+    <string name="tracker_company_hint">Company name</string>
+    <string name="tracker_role_hint">Role title</string>
+    <string name="tracker_url_hint">Application URL (optional, https://…)</string>
+    <string name="tracker_date_hint">Applied date (optional, YYYY-MM-DD)</string>
+    <string name="tracker_notes_hint">Notes (optional)</string>
+    <string name="tracker_status_label">Status</string>
+    <string name="tracker_save">Save</string>
+    <string name="tracker_delete">Delete</string>
+    <string name="tracker_delete_confirm">Delete this application entry?</string>
+    <string name="tracker_saved_toast">Application saved.</string>
+    <string name="tracker_deleted_toast">Application deleted.</string>
+    <string name="tracker_local_only_badge">Local Cache</string>
+    <string name="error_company_required">Please enter the company name.</string>
+    <string name="error_role_required">Please enter the role title.</string>
+    <string name="error_url_invalid">Enter a valid http:// or https:// URL.</string>
+    <string name="error_date_invalid">Use YYYY-MM-DD date format (e.g. 2026-12-09).</string>
     <string name="status_saved">Saved</string>
     <string name="status_applied">Applied</string>
+    <string name="status_assessment">Assessment</string>
     <string name="status_interview">Interview</string>
     <string name="status_offer">Offer</string>
+    <string name="status_rejected">Rejected</string>
+    <string name="status_withdrawn">Withdrawn</string>
 
     <!-- Profile -->
     <string name="profile_title">Profile &amp; Settings</string>

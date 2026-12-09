@@ -5,17 +5,17 @@ import android.view.ViewGroup
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
 import com.example.careerpilotai.R
-import com.example.careerpilotai.data.local.PreviewJob
 import com.example.careerpilotai.databinding.ItemPreviewJobBinding
+import com.example.careerpilotai.domain.model.JobItem
 
-class PreviewJobAdapter(
-    private val onJobClick: (PreviewJob) -> Unit,
-    private val onToggleSave: (PreviewJob) -> Unit
-) : RecyclerView.Adapter<PreviewJobAdapter.JobViewHolder>() {
+class JobItemAdapter(
+    private val onJobClick: (JobItem) -> Unit,
+    private val onToggleSave: (JobItem) -> Unit
+) : RecyclerView.Adapter<JobItemAdapter.JobViewHolder>() {
 
-    private val items = mutableListOf<PreviewJob>()
+    private val items = mutableListOf<JobItem>()
 
-    fun submitList(jobs: List<PreviewJob>) {
+    fun submitList(jobs: List<JobItem>) {
         items.clear()
         items.addAll(jobs)
         notifyDataSetChanged()
@@ -38,14 +38,14 @@ class PreviewJobAdapter(
 
     class JobViewHolder(
         private val binding: ItemPreviewJobBinding,
-        private val onJobClick: (PreviewJob) -> Unit,
-        private val onToggleSave: (PreviewJob) -> Unit
+        private val onJobClick: (JobItem) -> Unit,
+        private val onToggleSave: (JobItem) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(job: PreviewJob) {
+        fun bind(job: JobItem) {
             binding.txtJobTitle.text = job.title
-            binding.txtJobCompany.text = job.company
-            binding.txtJobMeta.text = "${job.location} • ${job.employmentType}"
+            binding.txtJobCompany.text = job.companyName
+            binding.txtJobMeta.text = "${job.location} • ${job.jobType}"
             binding.txtJobLevel.text = job.experienceLevel
             binding.txtJobDemoBadge.isVisible = job.isDemo
 

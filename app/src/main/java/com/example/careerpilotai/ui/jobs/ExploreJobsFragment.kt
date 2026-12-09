@@ -11,9 +11,10 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.careerpilotai.CareerPilotApp
 import com.example.careerpilotai.R
 import com.example.careerpilotai.databinding.FragmentExploreJobsBinding
-import com.example.careerpilotai.ui.common.PreviewJobAdapter
+import com.example.careerpilotai.ui.common.JobItemAdapter
 import com.example.careerpilotai.ui.common.StateViewBinder
 import com.google.android.material.snackbar.Snackbar
 import kotlinx.coroutines.launch
@@ -23,8 +24,12 @@ class ExploreJobsFragment : Fragment() {
     private var _binding: FragmentExploreJobsBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: ExploreJobsViewModel by viewModels()
-    private lateinit var jobAdapter: PreviewJobAdapter
+    private val viewModel: ExploreJobsViewModel by viewModels {
+        val app = requireActivity().application as CareerPilotApp
+        ExploreJobsViewModel.Factory(app.jobsRepository, app.applicationsRepository)
+    }
+
+    private lateinit var jobAdapter: JobItemAdapter
     private lateinit var stateBinder: StateViewBinder
 
     override fun onCreateView(
@@ -39,13 +44,17 @@ class ExploreJobsFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        jobAdapter = PreviewJobAdapter(
-            onJobClick = {
-                Snackbar.make(binding.root, R.string.job_detail_coming_soon, Snackbar.LENGTH_SHORT).show()
+        jobAdapter = JobItemAdapter(
+            onJobClick = { job ->
+                JobDetailDialogHelper.show(
+                    context = requireContext(),
+                    anchorView = binding.root,
+                    job = job,
+                    onToggleSave = { viewModel.toggleSave(it) },
+                    onTrackManually = { viewModel.trackJobManually(it) }
+                )
             },
-            onToggleSave = { job ->
-                viewModel.toggleSave(job.id)
-            }
+            onToggleSave = { job -> viewModel.toggleSave(job) }
         )
 
         binding.rvExploreJobs.apply {
@@ -58,7 +67,8 @@ class ExploreJobsFragment : Fragment() {
             loadingBinding = binding.includeLoading,
             emptyBinding = binding.includeEmpty,
             errorBinding = binding.includeError,
-            onRetry = { viewModel.resetFilters() },
+            offlineBinding = binding.includeOffline,
+            onRetry = { viewModel.loadJobs() },
             onEmptyAction = {
                 binding.etJobSearch.setText("")
                 binding.chipFilterAll.isChecked = true
@@ -72,6 +82,7 @@ class ExploreJobsFragment : Fragment() {
 
         binding.jobFilterChips.setOnCheckedStateChangeListener { _, checkedIds ->
             val filter = when (checkedIds.firstOrNull()) {
+                R.id.chipFilterSaved -> JobFilter.SAVED
                 R.id.chipFilterInternship -> JobFilter.INTERNSHIP
                 R.id.chipFilterFullTime -> JobFilter.FULL_TIME
                 R.id.chipFilterRemote -> JobFilter.REMOTE
@@ -82,9 +93,19 @@ class ExploreJobsFragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.state.collect { uiState ->
-                    stateBinder.render(uiState) { jobs ->
-                        jobAdapter.submitList(jobs)
+                launch {
+                    viewModel.state.collect { uiState ->
+                        stateBinder.render(uiState) { jobs ->
+                            jobAdapter.submitList(jobs)
+                        }
+                    }
+                }
+                launch {
+                    viewModel.toastMessage.collect { msg ->
+                        if (msg != null) {
+                            Snackbar.make(binding.root, msg, Snackbar.LENGTH_SHORT).show()
+                            viewModel.consumeToast()
+                        }
                     }
                 }
             }
@@ -96,4 +117,3 @@ class ExploreJobsFragment : Fragment() {
         _binding = null
     }
 }
-

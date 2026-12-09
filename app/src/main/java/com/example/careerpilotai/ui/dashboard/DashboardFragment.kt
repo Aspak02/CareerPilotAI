@@ -11,13 +11,13 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
+import com.example.careerpilotai.CareerPilotApp
 import com.example.careerpilotai.R
-import com.example.careerpilotai.data.local.AppPreferences
 import com.example.careerpilotai.databinding.FragmentDashboardBinding
-import com.example.careerpilotai.ui.common.PreviewApplicationAdapter
-import com.example.careerpilotai.ui.common.PreviewJobAdapter
+import com.example.careerpilotai.ui.common.ApplicationItemAdapter
+import com.example.careerpilotai.ui.common.JobItemAdapter
 import com.example.careerpilotai.ui.common.StateViewBinder
-import com.google.android.material.snackbar.Snackbar
+import com.example.careerpilotai.ui.jobs.JobDetailDialogHelper
 import kotlinx.coroutines.launch
 
 class DashboardFragment : Fragment() {
@@ -25,10 +25,13 @@ class DashboardFragment : Fragment() {
     private var _binding: FragmentDashboardBinding? = null
     private val binding get() = _binding!!
 
-    private val viewModel: DashboardViewModel by viewModels()
+    private val viewModel: DashboardViewModel by viewModels {
+        val app = requireActivity().application as CareerPilotApp
+        DashboardViewModel.Factory(app.jobsRepository, app.applicationsRepository)
+    }
 
-    private lateinit var jobAdapter: PreviewJobAdapter
-    private lateinit var applicationAdapter: PreviewApplicationAdapter
+    private lateinit var jobAdapter: JobItemAdapter
+    private lateinit var applicationAdapter: ApplicationItemAdapter
     private lateinit var stateBinder: StateViewBinder
 
     override fun onCreateView(
@@ -51,22 +54,32 @@ class DashboardFragment : Fragment() {
     }
 
     private fun bindHeader() {
-        val prefs = AppPreferences(requireContext())
+        val prefs = (requireActivity().application as CareerPilotApp).appPreferences
         val name = prefs.previewDisplayName.ifBlank { getString(R.string.dashboard_guest_name) }
         binding.txtGreeting.text = getString(R.string.dashboard_greeting_default, name)
         binding.txtAvatarInitials.text = name.take(1).uppercase()
     }
 
     private fun setupLists() {
-        jobAdapter = PreviewJobAdapter(
-            onJobClick = {
-                Snackbar.make(binding.root, R.string.job_detail_coming_soon, Snackbar.LENGTH_SHORT).show()
+        jobAdapter = JobItemAdapter(
+            onJobClick = { job ->
+                JobDetailDialogHelper.show(
+                    context = requireContext(),
+                    anchorView = binding.root,
+                    job = job,
+                    onToggleSave = { viewModel.toggleSaveJob(it) },
+                    onTrackManually = {
+                        findNavController().navigate(R.id.activityTrackerFragment)
+                    }
+                )
             },
             onToggleSave = { job ->
-                viewModel.toggleSaveJob(job.id)
+                viewModel.toggleSaveJob(job)
             }
         )
-        applicationAdapter = PreviewApplicationAdapter()
+        applicationAdapter = ApplicationItemAdapter {
+            findNavController().navigate(R.id.activityTrackerFragment)
+        }
 
         binding.rvRecommendedJobs.apply {
             layoutManager = LinearLayoutManager(requireContext())
@@ -87,7 +100,7 @@ class DashboardFragment : Fragment() {
             offlineBinding = binding.includeOffline,
             onRetry = {
                 binding.chipStateContent.isChecked = true
-                viewModel.setPreviewMode(DashboardPreviewMode.CONTENT)
+                viewModel.loadDashboard()
             },
             onEmptyAction = {
                 binding.chipStateContent.isChecked = true
@@ -142,4 +155,3 @@ class DashboardFragment : Fragment() {
         _binding = null
     }
 }
-

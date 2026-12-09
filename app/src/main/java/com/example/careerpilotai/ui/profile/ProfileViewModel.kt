@@ -85,20 +85,22 @@ class ProfileViewModel(
 
                 is RepoResult.Failure -> {
                     if (result.isNetworkError) {
+                        val cached = userRepository.getCachedProfile()
+                        val displayModel = cached?.toDisplayModel() ?: ProfileDisplayModel(
+                            isLiveSession = true,
+                            displayName = session.displayName.ifBlank {
+                                session.email.substringBefore("@")
+                            },
+                            email = session.email,
+                            headline = null,
+                            location = null,
+                            educationLevel = null,
+                            experienceLevel = null,
+                            careerSummary = null,
+                            skills = emptyList()
+                        )
                         _state.value = UiState.Content(
-                            data = ProfileDisplayModel(
-                                isLiveSession = true,
-                                displayName = session.displayName.ifBlank {
-                                    session.email.substringBefore("@")
-                                },
-                                email = session.email,
-                                headline = null,
-                                location = null,
-                                educationLevel = null,
-                                experienceLevel = null,
-                                careerSummary = null,
-                                skills = emptyList()
-                            ),
+                            data = displayModel,
                             isOffline = true
                         )
                     } else {
