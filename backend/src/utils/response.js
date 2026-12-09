@@ -25,3 +25,4 @@ export function sendError(res, { statusCode = 500, code = 'INTERNAL_ERROR', mess
     }
   });
 }
+

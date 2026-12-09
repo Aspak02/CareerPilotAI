@@ -107,3 +107,4 @@ CREATE INDEX IF NOT EXISTS idx_applications_user_status ON applications (user_id
 CREATE INDEX IF NOT EXISTS idx_resumes_user_active ON resumes (user_id) WHERE deleted_at IS NULL;
 CREATE INDEX IF NOT EXISTS idx_resume_analyses_resume ON resume_analyses (resume_id);
 CREATE INDEX IF NOT EXISTS idx_interview_sessions_user ON interview_sessions (user_id, created_at DESC);
+

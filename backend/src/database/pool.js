@@ -26,3 +26,4 @@ export async function checkDatabaseHealth(pool) {
     return 'unreachable';
   }
 }
+

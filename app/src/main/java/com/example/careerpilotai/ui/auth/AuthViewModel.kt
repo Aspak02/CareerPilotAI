@@ -1,8 +1,11 @@
 package com.example.careerpilotai.ui.auth
 
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.delay
+import com.example.careerpilotai.core.network.AuthGateway
+import com.example.careerpilotai.core.network.AuthGatewayResult
+import com.example.careerpilotai.core.network.AuthUserSession
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -16,19 +19,21 @@ enum class AuthMode {
 
 data class AuthUiState(
     val mode: AuthMode = AuthMode.SIGN_IN,
+    val isFirebaseConfigured: Boolean = false,
     val isSubmitting: Boolean = false,
     val validation: AuthValidator.AuthValidationResult = AuthValidator.AuthValidationResult(),
-    val previewSuccessUser: PreviewAuthUser? = null
+    val authError: String? = null,
+    val notConfiguredWarning: Boolean = false,
+    val authenticatedUser: AuthUserSession? = null
 )
 
-data class PreviewAuthUser(
-    val displayName: String,
-    val email: String
-)
+class AuthViewModel(
+    private val authGateway: AuthGateway
+) : ViewModel() {
 
-class AuthViewModel : ViewModel() {
-
-    private val _uiState = MutableStateFlow(AuthUiState())
+    private val _uiState = MutableStateFlow(
+        AuthUiState(isFirebaseConfigured = authGateway.isConfigured())
+    )
     val uiState: StateFlow<AuthUiState> = _uiState.asStateFlow()
 
     fun setMode(mode: AuthMode) {
@@ -36,6 +41,8 @@ class AuthViewModel : ViewModel() {
             it.copy(
                 mode = mode,
                 validation = AuthValidator.AuthValidationResult(),
+                authError = null,
+                notConfiguredWarning = false,
                 isSubmitting = false
             )
         }
@@ -55,37 +62,79 @@ class AuthViewModel : ViewModel() {
         }
 
         if (!result.isValid) {
-            _uiState.update { it.copy(validation = result, isSubmitting = false) }
+            _uiState.update {
+                it.copy(
+                    validation = result,
+                    authError = null,
+                    notConfiguredWarning = false,
+                    isSubmitting = false
+                )
+            }
             return
         }
 
-        val resolvedName = if (currentMode == AuthMode.REGISTER) {
-            fullName.trim()
-        } else {
-            email.trim().substringBefore("@").replaceFirstChar { it.uppercase() }
-        }
-
         viewModelScope.launch {
-            _uiState.update { it.copy(isSubmitting = true, validation = result) }
-            delay(250)
             _uiState.update {
                 it.copy(
-                    isSubmitting = false,
-                    previewSuccessUser = PreviewAuthUser(
-                        displayName = resolvedName,
-                        email = email.trim()
-                    )
+                    isSubmitting = true,
+                    validation = result,
+                    authError = null,
+                    notConfiguredWarning = false
                 )
+            }
+
+            val gatewayResult = if (currentMode == AuthMode.SIGN_IN) {
+                authGateway.signIn(email, password)
+            } else {
+                authGateway.register(fullName, email, password)
+            }
+
+            when (gatewayResult) {
+                is AuthGatewayResult.Success -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            authenticatedUser = gatewayResult.user
+                        )
+                    }
+                }
+
+                is AuthGatewayResult.NotConfigured -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            notConfiguredWarning = true
+                        )
+                    }
+                }
+
+                is AuthGatewayResult.Error -> {
+                    _uiState.update {
+                        it.copy(
+                            isSubmitting = false,
+                            authError = gatewayResult.message
+                        )
+                    }
+                }
             }
         }
     }
 
-    fun clearErrors() {
-        _uiState.update { it.copy(validation = AuthValidator.AuthValidationResult()) }
+    suspend fun sendPasswordReset(email: String): Result<Unit> =
+        authGateway.sendPasswordReset(email)
+
+    fun consumeMessages() {
+        _uiState.update { it.copy(authError = null, notConfiguredWarning = false) }
     }
 
     fun consumeNavigation() {
-        _uiState.update { it.copy(previewSuccessUser = null) }
+        _uiState.update { it.copy(authenticatedUser = null) }
+    }
+
+    class Factory(private val authGateway: AuthGateway) : ViewModelProvider.Factory {
+        @Suppress("UNCHECKED_CAST")
+        override fun <T : ViewModel> create(modelClass: Class<T>): T {
+            return AuthViewModel(authGateway) as T
+        }
     }
 }
-

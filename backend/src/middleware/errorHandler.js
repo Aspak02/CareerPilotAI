@@ -40,3 +40,4 @@ export function createErrorHandler({ isProduction = false, logger = console } = 
     });
   };
 }
+

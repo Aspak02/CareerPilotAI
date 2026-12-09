@@ -6,7 +6,8 @@
     <string name="badge_sample_preview">Sample Preview</string>
     <string name="badge_demo_listing">Demo Listing</string>
     <string name="badge_ai_preview">AI Preview</string>
-    <string name="banner_preview_auth_notice">UI Preview Mode — Firebase Authentication will connect in Phase 3. No credentials are sent or saved remotely.</string>
+    <string name="banner_preview_auth_notice">Firebase is not configured in this local build yet. Add app/google-services.json to enable live Firebase sign-in, or use Preview Guest below.</string>
+    <string name="banner_firebase_ready_notice">Firebase Authentication enabled. Passwords are managed by Firebase and never stored locally.</string>
     <string name="banner_preview_data_notice">Showing clearly labelled sample preview data while backend APIs are built.</string>
     <string name="banner_offline_stale">Offline mode — showing cached preview data. Some details may be out of date.</string>
 
@@ -33,13 +34,15 @@
     <string name="auth_label_password">Password</string>
     <string name="auth_label_confirm_password">Confirm password</string>
     <string name="auth_forgot_password">Forgot password?</string>
-    <string name="auth_action_sign_in">Sign In (Preview)</string>
-    <string name="auth_action_register">Create Account (Preview)</string>
+    <string name="auth_action_sign_in">Sign In</string>
+    <string name="auth_action_register">Create Account</string>
     <string name="auth_action_skip_preview">Continue as Preview Guest</string>
-    <string name="auth_forgot_title">Reset password (Preview)</string>
-    <string name="auth_forgot_message">Password reset emails will be handled by Firebase Authentication in Phase 3. Enter your email to test form validation.</string>
-    <string name="auth_forgot_submit">Validate Email</string>
-    <string name="auth_forgot_validated">Email format is valid. Firebase reset emails will be wired in Phase 3.</string>
+    <string name="auth_forgot_title">Reset password</string>
+    <string name="auth_forgot_message">Enter your account email. Firebase Authentication will send a password reset link when configured.</string>
+    <string name="auth_forgot_submit">Send Reset Email</string>
+    <string name="auth_forgot_sent">If an account exists for that email, a reset link has been sent.</string>
+    <string name="auth_forgot_not_configured">Firebase is not configured yet. Add app/google-services.json to send password reset emails.</string>
+    <string name="auth_not_configured_error">Firebase is not configured yet. Add app/google-services.json or continue as Preview Guest.</string>
     <string name="auth_cancel">Cancel</string>
 
     <!-- Auth Validation Errors -->
@@ -106,12 +109,30 @@
 
     <!-- Profile -->
     <string name="profile_title">Profile &amp; Settings</string>
-    <string name="profile_skills_title">Skills Preview</string>
+    <string name="profile_edit">Edit Profile</string>
+    <string name="profile_edit_title">Edit Profile</string>
+    <string name="profile_save">Save Changes</string>
+    <string name="profile_updated">Profile saved to backend.</string>
+    <string name="profile_headline_hint">Headline (e.g. Final-year CS Student)</string>
+    <string name="profile_location_hint">Location (optional)</string>
+    <string name="profile_education_hint">Education level (e.g. B.Tech CSE)</string>
+    <string name="profile_experience_hint">Experience level (e.g. Student / Fresher)</string>
+    <string name="profile_summary_hint">Career summary</string>
+    <string name="profile_skills_hint">Skills (comma-separated, e.g. Kotlin, SQL, Git)</string>
+    <string name="profile_skills_title">Skills</string>
+    <string name="profile_no_skills">No skills added yet. Tap Edit Profile to add skills.</string>
+    <string name="profile_details_title">Career Details</string>
+    <string name="profile_details_empty">Add your headline, education, experience level, and summary.</string>
+    <string name="profile_preview_session_notice">Signed in as Preview Guest. Sign in with Firebase to sync your profile with the backend.</string>
     <string name="profile_settings_title">Account &amp; Privacy</string>
-    <string name="profile_privacy_item">Privacy &amp; Data Controls (Phase 3 / 5)</string>
+    <string name="profile_privacy_item">Delete Account &amp; Data</string>
+    <string name="profile_delete_confirm_title">Delete account data?</string>
+    <string name="profile_delete_confirm_message">This permanently deletes your profile, saved jobs, tracker entries, resumes, and interview history from the CareerPilot backend.</string>
+    <string name="profile_delete_confirm_action">Delete Permanently</string>
+    <string name="profile_deleted_message">Backend account records deleted.</string>
     <string name="profile_help_item">About CareerPilot AI</string>
-    <string name="profile_about_message">CareerPilot AI (Phase 1 UI Preview). AI features are advisory and never guarantee hiring outcomes.</string>
-    <string name="profile_sign_out">Sign Out (Preview)</string>
+    <string name="profile_about_message">CareerPilot AI. AI features are advisory and never guarantee hiring outcomes.</string>
+    <string name="profile_sign_out">Sign Out</string>
     <string name="profile_replay_onboarding">Replay Onboarding</string>
 
     <!-- Feature Placeholders -->

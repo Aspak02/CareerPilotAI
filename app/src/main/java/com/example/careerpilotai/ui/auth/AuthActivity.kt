@@ -12,6 +12,7 @@ import androidx.core.view.isVisible
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import com.example.careerpilotai.CareerPilotApp
 import com.example.careerpilotai.MainActivity
 import com.example.careerpilotai.R
 import com.example.careerpilotai.data.local.AppPreferences
@@ -25,7 +26,10 @@ class AuthActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityAuthBinding
     private lateinit var prefs: AppPreferences
-    private val viewModel: AuthViewModel by viewModels()
+
+    private val viewModel: AuthViewModel by viewModels {
+        AuthViewModel.Factory((application as CareerPilotApp).authGateway)
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,7 +49,7 @@ class AuthActivity : AppCompatActivity() {
             insets
         }
 
-        prefs = AppPreferences(this)
+        prefs = (application as CareerPilotApp).appPreferences
         setupListeners()
         observeState()
     }
@@ -103,6 +107,14 @@ class AuthActivity : AppCompatActivity() {
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 viewModel.uiState.collect { state ->
+                    binding.txtAuthEnvNotice.setText(
+                        if (state.isFirebaseConfigured) {
+                            R.string.banner_firebase_ready_notice
+                        } else {
+                            R.string.banner_preview_auth_notice
+                        }
+                    )
+
                     val isRegister = state.mode == AuthMode.REGISTER
                     binding.tilFullName.isVisible = isRegister
                     binding.tilConfirmPassword.isVisible = isRegister
@@ -127,8 +139,22 @@ class AuthActivity : AppCompatActivity() {
                     binding.tilPassword.error = errorText(state.validation.passwordError)
                     binding.tilConfirmPassword.error = errorText(state.validation.confirmPasswordError)
 
-                    state.previewSuccessUser?.let { user ->
-                        prefs.signInPreview(user.displayName, user.email)
+                    if (state.notConfiguredWarning) {
+                        Snackbar.make(binding.root, R.string.auth_not_configured_error, Snackbar.LENGTH_LONG)
+                            .show()
+                        viewModel.consumeMessages()
+                    } else if (state.authError != null) {
+                        Snackbar.make(binding.root, state.authError, Snackbar.LENGTH_LONG).show()
+                        viewModel.consumeMessages()
+                    }
+
+                    state.authenticatedUser?.let { user ->
+                        val fallbackName = user.email.substringBefore("@")
+                            .ifBlank { getString(R.string.dashboard_guest_name) }
+                        prefs.signInPreview(
+                            name = user.displayName.ifBlank { fallbackName },
+                            email = user.email
+                        )
                         viewModel.consumeNavigation()
                         openDashboard()
                     }
@@ -154,9 +180,26 @@ class AuthActivity : AppCompatActivity() {
                 val err = AuthValidator.validateEmail(email)
                 if (err != null) {
                     dialogBinding.tilResetEmail.error = errorText(err)
-                } else {
+                    return@setOnClickListener
+                }
+
+                if (!viewModel.uiState.value.isFirebaseConfigured) {
                     dialog.dismiss()
-                    Snackbar.make(binding.root, R.string.auth_forgot_validated, Snackbar.LENGTH_LONG).show()
+                    Snackbar.make(binding.root, R.string.auth_forgot_not_configured, Snackbar.LENGTH_LONG)
+                        .show()
+                    return@setOnClickListener
+                }
+
+                lifecycleScope.launch {
+                    val resetResult = viewModel.sendPasswordReset(email)
+                    dialog.dismiss()
+                    val msg = if (resetResult.isSuccess) {
+                        getString(R.string.auth_forgot_sent)
+                    } else {
+                        resetResult.exceptionOrNull()?.localizedMessage
+                            ?: getString(R.string.state_error_body_default)
+                    }
+                    Snackbar.make(binding.root, msg, Snackbar.LENGTH_LONG).show()
                 }
             }
         }
@@ -182,4 +225,3 @@ class AuthActivity : AppCompatActivity() {
         finish()
     }
 }
-

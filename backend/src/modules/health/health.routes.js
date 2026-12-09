@@ -6,3 +6,4 @@ export function createHealthRouter({ checkDatabase }) {
   router.get('/health', createHealthController({ checkDatabase }));
   return router;
 }
+

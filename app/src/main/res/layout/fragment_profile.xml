@@ -27,6 +27,7 @@
                 android:textSize="22sp" />
 
             <TextView
+                android:id="@+id/txtSessionBadge"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:background="@drawable/bg_badge_demo"
@@ -37,134 +38,221 @@
                 android:textColor="@color/cp_warning_text" />
         </LinearLayout>
 
-        <!-- Profile Header Card -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.CareerPilot.Card"
+        <include
+            android:id="@+id/includeOffline"
+            layout="@layout/view_offline_banner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/cp_spacing_md">
+            android:layout_marginTop="@dimen/cp_spacing_sm" />
 
-            <LinearLayout
+        <include
+            android:id="@+id/includeLoading"
+            layout="@layout/view_state_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_md" />
+
+        <include
+            android:id="@+id/includeEmpty"
+            layout="@layout/view_state_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_md" />
+
+        <include
+            android:id="@+id/includeError"
+            layout="@layout/view_state_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_md" />
+
+        <LinearLayout
+            android:id="@+id/profileContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <!-- Profile Header Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.CareerPilot.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="@dimen/cp_card_padding">
-
-                <TextView
-                    android:id="@+id/txtProfileInitials"
-                    android:layout_width="52dp"
-                    android:layout_height="52dp"
-                    android:background="@drawable/bg_avatar_circle"
-                    android:contentDescription="@string/cd_profile_avatar"
-                    android:gravity="center"
-                    android:textColor="@color/cp_primary"
-                    android:textSize="20sp"
-                    android:textStyle="bold" />
+                android:layout_marginTop="@dimen/cp_spacing_md">
 
                 <LinearLayout
-                    android:layout_width="0dp"
+                    android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/cp_spacing_md"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="@dimen/cp_card_padding">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/txtProfileInitials"
+                            android:layout_width="52dp"
+                            android:layout_height="52dp"
+                            android:background="@drawable/bg_avatar_circle"
+                            android:contentDescription="@string/cd_profile_avatar"
+                            android:gravity="center"
+                            android:textColor="@color/cp_primary"
+                            android:textSize="20sp"
+                            android:textStyle="bold" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="@dimen/cp_spacing_md"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:id="@+id/txtProfileName"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
+
+                            <TextView
+                                android:id="@+id/txtProfileEmail"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditProfile"
+                        style="@style/Widget.CareerPilot.Button.Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cp_spacing_md"
+                        android:text="@string/profile_edit" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Career Details Card -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.CareerPilot.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cp_spacing_md">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="@dimen/cp_card_padding">
 
                     <TextView
-                        android:id="@+id/txtProfileName"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:text="@string/profile_details_title"
                         android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
 
                     <TextView
-                        android:id="@+id/txtProfileEmail"
-                        android:layout_width="wrap_content"
+                        android:id="@+id/txtCareerDetails"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
+                        android:layout_marginTop="@dimen/cp_spacing_xs"
+                        android:lineSpacingExtra="4dp"
                         android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
                 </LinearLayout>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+            </com.google.android.material.card.MaterialCardView>
 
-        <!-- Skills Preview -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.CareerPilot.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/cp_spacing_md">
-
-            <LinearLayout
+            <!-- Skills -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.CareerPilot.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/cp_card_padding">
+                android:layout_marginTop="@dimen/cp_spacing_md">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/profile_skills_title"
-                    android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
-
-                <com.google.android.material.chip.ChipGroup
-                    android:id="@+id/chipGroupSkills"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/cp_spacing_sm" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:orientation="vertical"
+                    android:padding="@dimen/cp_card_padding">
 
-        <!-- Account & Privacy Links -->
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.CareerPilot.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/cp_spacing_md">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_skills_title"
+                        android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
 
-            <LinearLayout
+                    <TextView
+                        android:id="@+id/txtSkillsEmpty"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cp_spacing_xs"
+                        android:text="@string/profile_no_skills"
+                        android:textAppearance="@style/TextAppearance.CareerPilot.Body"
+                        android:visibility="gone" />
+
+                    <com.google.android.material.chip.ChipGroup
+                        android:id="@+id/chipGroupSkills"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cp_spacing_sm" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Account & Privacy Links -->
+            <com.google.android.material.card.MaterialCardView
+                style="@style/Widget.CareerPilot.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:orientation="vertical"
-                android:padding="@dimen/cp_card_padding">
+                android:layout_marginTop="@dimen/cp_spacing_md">
 
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/profile_settings_title"
-                    android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
-
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnPrivacyControls"
-                    style="@style/Widget.CareerPilot.Button.Secondary"
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/cp_spacing_sm"
-                    android:text="@string/profile_privacy_item" />
+                    android:orientation="vertical"
+                    android:padding="@dimen/cp_card_padding">
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnHelpAbout"
-                    style="@style/Widget.CareerPilot.Button.Secondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/cp_spacing_sm"
-                    android:text="@string/profile_help_item" />
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/profile_settings_title"
+                        android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
 
-                <com.google.android.material.button.MaterialButton
-                    android:id="@+id/btnReplayOnboarding"
-                    style="@style/Widget.CareerPilot.Button.Secondary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/cp_spacing_sm"
-                    android:text="@string/profile_replay_onboarding" />
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPrivacyControls"
+                        style="@style/Widget.CareerPilot.Button.Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cp_spacing_sm"
+                        android:text="@string/profile_privacy_item"
+                        android:textColor="@color/cp_error" />
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnSignOutPreview"
-            style="@style/Widget.CareerPilot.Button.Primary"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/cp_spacing_lg"
-            android:backgroundTint="@color/cp_error"
-            android:text="@string/profile_sign_out" />
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnHelpAbout"
+                        style="@style/Widget.CareerPilot.Button.Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cp_spacing_sm"
+                        android:text="@string/profile_help_item" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReplayOnboarding"
+                        style="@style/Widget.CareerPilot.Button.Secondary"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/cp_spacing_sm"
+                        android:text="@string/profile_replay_onboarding" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSignOutPreview"
+                style="@style/Widget.CareerPilot.Button.Primary"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/cp_spacing_lg"
+                android:backgroundTint="@color/cp_error"
+                android:text="@string/profile_sign_out" />
+        </LinearLayout>
     </LinearLayout>
 </ScrollView>
-

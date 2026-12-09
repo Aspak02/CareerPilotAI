@@ -10,7 +10,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.navigation.fragment.NavHostFragment
 import androidx.navigation.ui.setupWithNavController
-import com.example.careerpilotai.data.local.AppPreferences
 import com.example.careerpilotai.databinding.ActivityMainBinding
 import com.example.careerpilotai.ui.auth.AuthActivity
 import com.example.careerpilotai.ui.onboarding.OnboardingActivity
@@ -30,13 +29,24 @@ class MainActivity : AppCompatActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
 
-        val prefs = AppPreferences(this)
+        val app = application as CareerPilotApp
+        val prefs = app.appPreferences
+        val firebaseSession = app.authGateway.currentSession()
+
         if (!prefs.isOnboardingCompleted) {
             startActivity(Intent(this, OnboardingActivity::class.java))
             finish()
             return
         }
-        if (!prefs.isPreviewSignedIn) {
+
+        if (firebaseSession != null && !prefs.isPreviewSignedIn) {
+            prefs.signInPreview(
+                name = firebaseSession.displayName.ifBlank {
+                    firebaseSession.email.substringBefore("@")
+                },
+                email = firebaseSession.email
+            )
+        } else if (firebaseSession == null && !prefs.isPreviewSignedIn) {
             startActivity(Intent(this, AuthActivity::class.java))
             finish()
             return

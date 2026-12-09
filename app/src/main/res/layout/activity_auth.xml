@@ -61,6 +61,7 @@
                     app:tint="@color/cp_warning_text" />
 
                 <TextView
+                    android:id="@+id/txtAuthEnvNotice"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_marginStart="@dimen/cp_spacing_sm"

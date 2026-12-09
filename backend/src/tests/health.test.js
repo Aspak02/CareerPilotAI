@@ -44,3 +44,4 @@ test('Unknown route returns 404 NOT_FOUND envelope', async () => {
   assert.equal(res.body.error.code, 'NOT_FOUND');
   assert.ok(res.body.meta.requestId);
 });
+

@@ -23,3 +23,4 @@ export class ApiError extends Error {
     return new ApiError(404, 'NOT_FOUND', message);
   }
 }
+
