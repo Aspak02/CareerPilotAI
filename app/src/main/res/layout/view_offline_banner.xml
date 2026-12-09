@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/offlineBannerRoot"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:cardBackgroundColor="@color/cp_warning_container"
+    app:cardCornerRadius="@dimen/cp_radius_md"
+    app:cardElevation="0dp"
+    app:strokeColor="@color/cp_warning"
+    app:strokeWidth="1dp"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="@dimen/cp_spacing_sm">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:contentDescription="@string/cd_offline_icon"
+            android:src="@drawable/ic_offline"
+            app:tint="@color/cp_warning_text" />
+
+        <TextView
+            android:id="@+id/txtOfflineBanner"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/cp_spacing_sm"
+            android:layout_weight="1"
+            android:text="@string/banner_offline_stale"
+            android:textColor="@color/cp_warning_text"
+            android:textSize="13sp" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+

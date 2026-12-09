@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Dark mode tokens preserving brand identity and readable contrast -->
+    <color name="cp_primary">#8AB4F8</color>
+    <color name="cp_primary_dark">#193B70</color>
+    <color name="cp_primary_container">#1E355C</color>
+    <color name="cp_on_primary">#0B1B36</color>
+
+    <color name="cp_secondary">#7AA2E3</color>
+    <color name="cp_secondary_container">#1D2D48</color>
+    <color name="cp_on_secondary">#0B1B36</color>
+
+    <color name="cp_ai_accent">#B69DF8</color>
+    <color name="cp_ai_accent_container">#2F2456</color>
+    <color name="cp_on_ai_accent">#1D1142</color>
+
+    <color name="cp_background">#0F1623</color>
+    <color name="cp_surface">#182233</color>
+    <color name="cp_surface_muted">#222F44</color>
+
+    <color name="cp_text_primary">#F1F5F9</color>
+    <color name="cp_text_secondary">#A8B3C5</color>
+    <color name="cp_text_hint">#94A3B8</color>
+
+    <color name="cp_success">#4ADEA3</color>
+    <color name="cp_success_container">#133A2C</color>
+    <color name="cp_warning">#F5B041</color>
+    <color name="cp_warning_text">#F8C471</color>
+    <color name="cp_warning_container">#3D2B0D</color>
+    <color name="cp_error">#F28B82</color>
+    <color name="cp_error_container">#451A17</color>
+
+    <color name="cp_border">#2B3950</color>
+    <color name="cp_nav_indicator">#1E355C</color>
+</resources>
+

@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/dashboardFragment">
+
+    <fragment
+        android:id="@+id/dashboardFragment"
+        android:name="com.example.careerpilotai.ui.dashboard.DashboardFragment"
+        android:label="@string/nav_home">
+        <action
+            android:id="@+id/action_dashboard_to_explore"
+            app:destination="@id/exploreJobsFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_resume"
+            app:destination="@id/resumeAiFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_assistant"
+            app:destination="@id/careerAssistantFragment" />
+        <action
+            android:id="@+id/action_dashboard_to_interview"
+            app:destination="@id/mockInterviewFragment" />
+    </fragment>
+
+    <fragment
+        android:id="@+id/exploreJobsFragment"
+        android:name="com.example.careerpilotai.ui.jobs.ExploreJobsFragment"
+        android:label="@string/nav_explore" />
+
+    <fragment
+        android:id="@+id/activityTrackerFragment"
+        android:name="com.example.careerpilotai.ui.tracker.ActivityTrackerFragment"
+        android:label="@string/nav_activity" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.example.careerpilotai.ui.profile.ProfileFragment"
+        android:label="@string/nav_profile" />
+
+    <fragment
+        android:id="@+id/resumeAiFragment"
+        android:name="com.example.careerpilotai.ui.resume.ResumeAiFragment"
+        android:label="@string/resume_title" />
+
+    <fragment
+        android:id="@+id/careerAssistantFragment"
+        android:name="com.example.careerpilotai.ui.assistant.CareerAssistantFragment"
+        android:label="@string/assistant_title" />
+
+    <fragment
+        android:id="@+id/mockInterviewFragment"
+        android:name="com.example.careerpilotai.ui.interview.MockInterviewFragment"
+        android:label="@string/interview_title" />
+
+</navigation>
+

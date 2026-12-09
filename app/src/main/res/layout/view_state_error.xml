@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/stateErrorRoot"
+    style="@style/Widget.CareerPilot.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    app:strokeColor="@color/cp_error"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/cp_spacing_lg">
+
+        <ImageView
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="@string/cd_error_icon"
+            android:src="@drawable/ic_error_outline"
+            app:tint="@color/cp_error" />
+
+        <TextView
+            android:id="@+id/txtErrorTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_sm"
+            android:gravity="center"
+            android:text="@string/state_error_title_default"
+            android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
+
+        <TextView
+            android:id="@+id/txtErrorBody"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_xs"
+            android:gravity="center"
+            android:text="@string/state_error_body_default"
+            android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnRetry"
+            style="@style/Widget.CareerPilot.Button.Primary"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_md"
+            android:text="@string/state_retry" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>
+

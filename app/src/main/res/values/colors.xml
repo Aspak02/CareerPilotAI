@@ -1,25 +1,40 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Brand Tokens (08_UI_UX.md) -->
+    <color name="cp_primary">#193B70</color>
+    <color name="cp_primary_dark">#102A52</color>
+    <color name="cp_primary_container">#E8EEF8</color>
+    <color name="cp_on_primary">#FFFFFF</color>
 
-    <!--Primary Brand-->
-    <color name="cp_primary">#6941C6</color>
-    <color name="cp_primary_dark">#5333A5</color>
-    <color name="cp_primary_light">#EDE7F6</color>
+    <color name="cp_secondary">#4269A8</color>
+    <color name="cp_secondary_container">#EDF2FA</color>
+    <color name="cp_on_secondary">#FFFFFF</color>
 
-    <!--Background-->
-    <color name="cp_background">#F8F9FC</color>
+    <!-- AI Feature Accent -->
+    <color name="cp_ai_accent">#7257C8</color>
+    <color name="cp_ai_accent_container">#F1EDFC</color>
+    <color name="cp_on_ai_accent">#FFFFFF</color>
+
+    <!-- Surfaces & Backgrounds -->
+    <color name="cp_background">#F5F7FB</color>
     <color name="cp_surface">#FFFFFF</color>
+    <color name="cp_surface_muted">#EEF2F7</color>
 
-    <!--Text-->
-    <color name="cp_text_primary">#101828</color>
+    <!-- Typography -->
+    <color name="cp_text_primary">#182230</color>
     <color name="cp_text_secondary">#667085</color>
-    <color name="cp_text_hint">#98A2B3</color>
+    <color name="cp_text_hint">#667085</color>
 
-    <!--Status-->
-    <color name="cp_success">#12B76A</color>
-    <color name="cp_warning">#F79009</color>
-    <color name="cp_error">#F04438</color>
+    <!-- Semantic Status -->
+    <color name="cp_success">#16845B</color>
+    <color name="cp_success_container">#E7F5EF</color>
+    <color name="cp_warning">#B76E00</color>
+    <color name="cp_warning_text">#854D00</color>
+    <color name="cp_warning_container">#FFF5E4</color>
+    <color name="cp_error">#C0362C</color>
+    <color name="cp_error_container">#FCECEA</color>
 
-    <!--Borders-->
-    <color name="cp_border">#EAECF0</color>
+    <!-- Borders & Dividers -->
+    <color name="cp_border">#E3E8EF</color>
+    <color name="cp_nav_indicator">#E8EEF8</color>
 </resources>

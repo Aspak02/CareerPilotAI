@@ -1,13 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-
+    <!-- 8dp spacing rhythm (08_UI_UX.md) -->
     <dimen name="cp_spacing_xs">4dp</dimen>
     <dimen name="cp_spacing_sm">8dp</dimen>
     <dimen name="cp_spacing_md">16dp</dimen>
     <dimen name="cp_spacing_lg">24dp</dimen>
     <dimen name="cp_spacing_xl">32dp</dimen>
 
+    <!-- Corner radii -->
+    <dimen name="cp_radius_sm">8dp</dimen>
+    <dimen name="cp_radius_md">12dp</dimen>
     <dimen name="cp_card_radius">16dp</dimen>
+    <dimen name="cp_radius_lg">20dp</dimen>
+    <dimen name="cp_radius_pill">100dp</dimen>
+
+    <!-- Component sizing & accessibility -->
+    <dimen name="cp_min_touch_target">48dp</dimen>
+    <dimen name="cp_button_min_height">52dp</dimen>
     <dimen name="cp_card_height">52dp</dimen>
-    <dimen name="cp_card_padding">20dp</dimen>
+    <dimen name="cp_card_padding">16dp</dimen>
+    <dimen name="cp_stroke_width">1dp</dimen>
 </resources>

@@ -1,3 +1,154 @@
 <resources>
     <string name="app_name">CareerPilot AI</string>
+    <string name="app_tagline">Your career, organized with clarity.</string>
+
+    <!-- Preview / Demo Disclaimers -->
+    <string name="badge_sample_preview">Sample Preview</string>
+    <string name="badge_demo_listing">Demo Listing</string>
+    <string name="badge_ai_preview">AI Preview</string>
+    <string name="banner_preview_auth_notice">UI Preview Mode — Firebase Authentication will connect in Phase 3. No credentials are sent or saved remotely.</string>
+    <string name="banner_preview_data_notice">Showing clearly labelled sample preview data while backend APIs are built.</string>
+    <string name="banner_offline_stale">Offline mode — showing cached preview data. Some details may be out of date.</string>
+
+    <!-- Onboarding -->
+    <string name="onboarding_skip">Skip</string>
+    <string name="onboarding_continue">Continue</string>
+    <string name="onboarding_get_started">Get Started</string>
+    <string name="onboarding_title_1">Plan every step of your job search</string>
+    <string name="onboarding_desc_1">Discover curated roles, save opportunities, and track your manual applications in one calm workspace.</string>
+    <string name="onboarding_title_2">Honest AI resume feedback</string>
+    <string name="onboarding_desc_2">Upload a PDF resume in later phases for structured, rubric-based suggestions—without invented facts.</string>
+    <string name="onboarding_title_3">Practice typed mock interviews</string>
+    <string name="onboarding_desc_3">Build confidence with role-based questions, typed answers, and constructive feedback.</string>
+
+    <!-- Authentication (Preview UI) -->
+    <string name="auth_title_sign_in">Welcome back</string>
+    <string name="auth_subtitle_sign_in">Sign in to open your CareerPilot workspace.</string>
+    <string name="auth_title_register">Create your account</string>
+    <string name="auth_subtitle_register">Set up your profile to organize roles, resumes, and applications.</string>
+    <string name="auth_tab_sign_in">Sign In</string>
+    <string name="auth_tab_register">Register</string>
+    <string name="auth_label_full_name">Full name</string>
+    <string name="auth_label_email">Email address</string>
+    <string name="auth_label_password">Password</string>
+    <string name="auth_label_confirm_password">Confirm password</string>
+    <string name="auth_forgot_password">Forgot password?</string>
+    <string name="auth_action_sign_in">Sign In (Preview)</string>
+    <string name="auth_action_register">Create Account (Preview)</string>
+    <string name="auth_action_skip_preview">Continue as Preview Guest</string>
+    <string name="auth_forgot_title">Reset password (Preview)</string>
+    <string name="auth_forgot_message">Password reset emails will be handled by Firebase Authentication in Phase 3. Enter your email to test form validation.</string>
+    <string name="auth_forgot_submit">Validate Email</string>
+    <string name="auth_forgot_validated">Email format is valid. Firebase reset emails will be wired in Phase 3.</string>
+    <string name="auth_cancel">Cancel</string>
+
+    <!-- Auth Validation Errors -->
+    <string name="error_name_required">Please enter your full name.</string>
+    <string name="error_email_required">Please enter your email address.</string>
+    <string name="error_email_invalid">Enter a valid email address.</string>
+    <string name="error_password_required">Please enter a password.</string>
+    <string name="error_password_short">Password must be at least 8 characters.</string>
+    <string name="error_confirm_password_mismatch">Passwords do not match.</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_activity">Activity</string>
+    <string name="nav_profile">Profile</string>
+
+    <!-- Dashboard -->
+    <string name="dashboard_greeting_default">Hello, %1$s</string>
+    <string name="dashboard_guest_name">Candidate</string>
+    <string name="dashboard_search_hint">Search roles, internships, or skills</string>
+    <string name="dashboard_profile_completion_title">Profile Completion</string>
+    <string name="dashboard_profile_completion_value">%1$d%% complete</string>
+    <string name="dashboard_profile_completion_note">Measures filled profile fields only — not an employability or ATS score.</string>
+    <string name="dashboard_quick_actions">Quick Actions</string>
+    <string name="action_analyze_resume">Analyze Resume</string>
+    <string name="action_analyze_resume_sub">PDF rubric review</string>
+    <string name="action_find_jobs">Find Jobs</string>
+    <string name="action_find_jobs_sub">Curated &amp; demo roles</string>
+    <string name="action_mock_interview">Mock Interview</string>
+    <string name="action_mock_interview_sub">Typed practice</string>
+    <string name="dashboard_recommended_title">Recommended Opportunities</string>
+    <string name="dashboard_view_all">View all</string>
+    <string name="dashboard_recent_applications">Recent Applications</string>
+    <string name="dashboard_ai_assistant_title">Career AI Assistant</string>
+    <string name="dashboard_ai_assistant_subtitle">Ask career, skill roadmap, or interview prep questions. Advisory guidance only.</string>
+    <string name="dashboard_ai_assistant_cta">Open Assistant</string>
+    <string name="dashboard_state_preview_label">Preview State:</string>
+    <string name="state_chip_content">Content</string>
+    <string name="state_chip_loading">Loading</string>
+    <string name="state_chip_empty">Empty</string>
+    <string name="state_chip_error">Error</string>
+    <string name="state_chip_offline">Offline</string>
+
+    <!-- Explore Jobs -->
+    <string name="explore_title">Explore Opportunities</string>
+    <string name="explore_search_hint">Search title, company, or skill</string>
+    <string name="filter_all">All</string>
+    <string name="filter_internship">Internship</string>
+    <string name="filter_full_time">Full-time</string>
+    <string name="filter_remote">Remote</string>
+    <string name="job_save">Save job</string>
+    <string name="job_saved">Saved</string>
+    <string name="job_detail_coming_soon">Job detail view &amp; verified external link handling arrive in Phase 4.</string>
+
+    <!-- Activity Tracker -->
+    <string name="tracker_title">My Activity</string>
+    <string name="tracker_subtitle">Manual application tracker — opening an external link never counts as submitting an application.</string>
+    <string name="tracker_add_button">Add Manual Application (Phase 4)</string>
+    <string name="tracker_add_notice">Manual application creation and Room caching will be implemented in Phase 4.</string>
+    <string name="status_saved">Saved</string>
+    <string name="status_applied">Applied</string>
+    <string name="status_interview">Interview</string>
+    <string name="status_offer">Offer</string>
+
+    <!-- Profile -->
+    <string name="profile_title">Profile &amp; Settings</string>
+    <string name="profile_skills_title">Skills Preview</string>
+    <string name="profile_settings_title">Account &amp; Privacy</string>
+    <string name="profile_privacy_item">Privacy &amp; Data Controls (Phase 3 / 5)</string>
+    <string name="profile_help_item">About CareerPilot AI</string>
+    <string name="profile_about_message">CareerPilot AI (Phase 1 UI Preview). AI features are advisory and never guarantee hiring outcomes.</string>
+    <string name="profile_sign_out">Sign Out (Preview)</string>
+    <string name="profile_replay_onboarding">Replay Onboarding</string>
+
+    <!-- Feature Placeholders -->
+    <string name="resume_title">Resume AI Feedback</string>
+    <string name="resume_placeholder_body">PDF upload, private server-side text extraction, and Gemini JSON feedback will be implemented in Phase 5.</string>
+    <string name="resume_rubric_title">Transparent 100-Point Rubric (Preview)</string>
+    <string name="resume_rubric_summary">• Contact &amp; profile clarity: 10\n• Education clarity: 10\n• Skills relevance: 15\n• Project/experience evidence: 25\n• Achievement evidence: 15\n• Readability &amp; structure: 15\n• Links &amp; completeness: 10</string>
+    <string name="resume_privacy_note">Disclosure: Resume text will be sent to an external AI provider only when you request analysis. Labelled as a guideline-based estimate, not an ATS score.</string>
+
+    <string name="assistant_title">Career Assistant</string>
+    <string name="assistant_placeholder_body">Server-side Gemini career Q&amp;A with rate limits and timeouts will be wired in Phase 6.</string>
+    <string name="assistant_disclaimer">Advisory only: Career Assistant does not invent live vacancies or predict hiring outcomes.</string>
+    <string name="assistant_input_hint">Ask a career or interview prep question…</string>
+    <string name="assistant_send">Send</string>
+    <string name="assistant_preview_reply">Preview only: Live AI replies connect in Phase 6.</string>
+
+    <string name="interview_title">Typed Mock Interview</string>
+    <string name="interview_placeholder_body">Role/difficulty selection, typed answers, curated fallback questions, and AI evaluation arrive in Phase 7.</string>
+    <string name="interview_role_sample">Role: Android Developer Intern • Difficulty: Entry</string>
+    <string name="interview_disclaimer">Constructive practice feedback only — never predicts interview selection.</string>
+
+    <!-- Reusable State Views -->
+    <string name="state_loading_default">Loading workspace…</string>
+    <string name="state_empty_title_default">Nothing here yet</string>
+    <string name="state_empty_body_default">Try adjusting your filters or check back later.</string>
+    <string name="state_error_title_default">Unable to load data</string>
+    <string name="state_error_body_default">Something went wrong while preparing this view. Please try again.</string>
+    <string name="state_retry">Retry</string>
+    <string name="state_clear_filters">Reset view</string>
+
+    <!-- Accessibility Content Descriptions -->
+    <string name="cd_brand_logo">CareerPilot AI logo</string>
+    <string name="cd_onboarding_illustration">Onboarding illustration</string>
+    <string name="cd_profile_avatar">User profile avatar</string>
+    <string name="cd_offline_icon">Offline indicator</string>
+    <string name="cd_error_icon">Error indicator</string>
+    <string name="cd_empty_icon">Empty state illustration</string>
+    <string name="cd_save_job">Toggle save job</string>
+    <string name="cd_ai_badge">AI feature</string>
 </resources>

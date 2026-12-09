@@ -1,52 +1,50 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:gravity="center"
-    android:orientation="vertical"
-    android:padding="12dp">
+    android:fillViewport="true">
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="@dimen/cp_spacing_md">
 
-    <!--Illustration Container-->
-    <!-- Illustration Container -->
-    <FrameLayout
-        android:layout_width="240dp"
-        android:layout_height="250dp"
-        android:layout_marginBottom="36dp"
-        android:background="@drawable/bg_onboarding_illustration">
+        <FrameLayout
+            android:id="@+id/illustrationContainer"
+            android:layout_width="200dp"
+            android:layout_height="200dp"
+            android:layout_marginBottom="@dimen/cp_spacing_lg"
+            android:background="@drawable/bg_onboarding_illustration">
+
+            <ImageView
+                android:id="@+id/imgIllustration"
+                android:layout_width="84dp"
+                android:layout_height="84dp"
+                android:layout_gravity="center"
+                android:contentDescription="@string/cd_onboarding_illustration"
+                app:tint="@color/cp_primary" />
+        </FrameLayout>
 
         <TextView
-            android:id="@+id/txtIllustration"
+            android:id="@+id/txtTitle"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
+            android:layout_height="wrap_content"
             android:gravity="center"
-            android:text="🚀"
-            android:textSize="92sp" />
+            android:lineSpacingExtra="4dp"
+            android:textAppearance="@style/TextAppearance.CareerPilot.Headline" />
 
-    </FrameLayout>
-
-    <!-- Heading -->
-    <TextView
-        android:id="@+id/txtTitle"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center"
-        android:textColor="@color/cp_text_primary"
-        android:textSize="27sp"
-        android:textStyle="bold"
-        android:lineSpacingExtra="4dp" />
-
-    <!-- Description -->
-    <TextView
-        android:id="@+id/txtDescription"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
-        android:gravity="center"
-        android:paddingStart="12dp"
-        android:paddingEnd="12dp"
-        android:textColor="@color/cp_text_secondary"
-        android:textSize="15sp"
-        android:lineSpacingExtra="6dp" />
-
-</LinearLayout>
+        <TextView
+            android:id="@+id/txtDescription"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_md"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:paddingHorizontal="@dimen/cp_spacing_sm"
+            android:textAppearance="@style/TextAppearance.CareerPilot.Body"
+            android:textSize="15sp" />
+    </LinearLayout>
+</ScrollView>
