@@ -6,10 +6,12 @@ import com.example.careerpilotai.core.network.FirebaseAuthManager
 import com.example.careerpilotai.core.network.RetrofitClient
 import com.example.careerpilotai.data.local.AppPreferences
 import com.example.careerpilotai.data.local.db.CareerPilotDatabase
+import com.example.careerpilotai.data.remote.AiApiService
 import com.example.careerpilotai.data.remote.ApplicationsApiService
 import com.example.careerpilotai.data.remote.JobsApiService
 import com.example.careerpilotai.data.remote.ResumesApiService
 import com.example.careerpilotai.data.remote.UserApiService
+import com.example.careerpilotai.data.repository.AiRepository
 import com.example.careerpilotai.data.repository.ApplicationsRepository
 import com.example.careerpilotai.data.repository.JobsRepository
 import com.example.careerpilotai.data.repository.ResumesRepository
@@ -38,6 +40,9 @@ class CareerPilotApp : Application() {
     lateinit var resumesRepository: ResumesRepository
         private set
 
+    lateinit var aiRepository: AiRepository
+        private set
+
     override fun onCreate() {
         super.onCreate()
         appPreferences = AppPreferences(this)
@@ -50,10 +55,12 @@ class CareerPilotApp : Application() {
         val jobsApiService = retrofit.create(JobsApiService::class.java)
         val applicationsApiService = retrofit.create(ApplicationsApiService::class.java)
         val resumesApiService = retrofit.create(ResumesApiService::class.java)
+        val aiApiService = retrofit.create(AiApiService::class.java)
 
         userRepository = UserRepository(userApiService, dao)
         jobsRepository = JobsRepository(jobsApiService, dao, authGateway)
         applicationsRepository = ApplicationsRepository(applicationsApiService, dao, authGateway)
         resumesRepository = ResumesRepository(resumesApiService)
+        aiRepository = AiRepository(aiApiService)
     }
 }

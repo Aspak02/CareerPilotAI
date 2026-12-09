@@ -7,6 +7,7 @@
     android:orientation="vertical"
     android:padding="@dimen/cp_spacing_md">
 
+    <!-- Disclaimer + Clear -->
     <com.google.android.material.card.MaterialCardView
         style="@style/Widget.CareerPilot.Card"
         android:layout_width="match_parent"
@@ -17,50 +18,95 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="@dimen/cp_spacing_sm">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/assistant_disclaimer"
+                android:textColor="@color/cp_text_primary"
+                android:textSize="12sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnClearChat"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="@dimen/cp_min_touch_target"
+                android:text="@string/assistant_clear"
+                android:textColor="@color/cp_ai_accent" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- Starter / Follow-up Chips -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/cp_spacing_xs"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipGroupFollowUps"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+    </HorizontalScrollView>
+
+    <com.google.android.material.progressindicator.LinearProgressIndicator
+        android:id="@+id/chatSendingBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/cp_spacing_xs"
+        android:indeterminate="true"
+        android:visibility="gone" />
+
+    <!-- Empty prompt card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/cardChatEmpty"
+        style="@style/Widget.CareerPilot.Card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/cp_spacing_md">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
             android:orientation="vertical"
             android:padding="@dimen/cp_card_padding">
 
             <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_badge_ai"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="4dp"
-                android:text="@string/badge_ai_preview"
-                android:textAppearance="@style/TextAppearance.CareerPilot.LabelBadge"
-                android:textColor="@color/cp_ai_accent" />
-
-            <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/cp_spacing_sm"
-                android:text="@string/assistant_title"
-                android:textAppearance="@style/TextAppearance.CareerPilot.Headline" />
+                android:text="@string/assistant_empty_title"
+                android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/cp_spacing_xs"
-                android:text="@string/assistant_placeholder_body"
+                android:text="@string/assistant_empty_body"
                 android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
         </LinearLayout>
     </com.google.android.material.card.MaterialCardView>
 
-    <TextView
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvChatMessages"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="@dimen/cp_spacing_md"
-        android:layout_weight="1"
-        android:text="@string/assistant_disclaimer"
-        android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
+        android:layout_marginTop="@dimen/cp_spacing_sm"
+        android:layout_weight="1" />
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/cp_spacing_xs"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/tilAssistantPrompt"
             style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -71,7 +117,8 @@
                 android:id="@+id/etAssistantPrompt"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:inputType="textMultiLine"
+                android:inputType="textMultiLine|textCapSentences"
+                android:maxLength="1500"
                 android:maxLines="3" />
         </com.google.android.material.textfield.TextInputLayout>
 
@@ -85,4 +132,3 @@
             android:text="@string/assistant_send" />
     </LinearLayout>
 </LinearLayout>
-

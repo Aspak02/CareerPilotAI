@@ -189,11 +189,17 @@
     <string name="resume_privacy_note">Disclosure: Your PDF is stored privately. Extracted text is sent to Gemini only when you tap Analyze.</string>
 
     <string name="assistant_title">Career Assistant</string>
-    <string name="assistant_placeholder_body">Server-side Gemini career Q&amp;A with rate limits and timeouts will be wired in Phase 6.</string>
-    <string name="assistant_disclaimer">Advisory only: Career Assistant does not invent live vacancies or predict hiring outcomes.</string>
+    <string name="assistant_disclaimer">Advisory guidance only: Career Assistant does not invent live vacancies or predict hiring outcomes.</string>
     <string name="assistant_input_hint">Ask a career or interview prep question…</string>
     <string name="assistant_send">Send</string>
-    <string name="assistant_preview_reply">Preview only: Live AI replies connect in Phase 6.</string>
+    <string name="assistant_clear">Clear</string>
+    <string name="assistant_empty_title">Ask a career question</string>
+    <string name="assistant_empty_body">Try asking about project framing, Kotlin/backend learning paths, or behavioral interview prep.</string>
+    <string name="assistant_auth_required">Sign in with Firebase and connect the backend to chat with Career Assistant.</string>
+    <string name="assistant_message_empty">Please enter a question before sending.</string>
+    <string name="assistant_message_too_long">Keep your question under 1500 characters.</string>
+    <string name="assistant_starter_1">How should a fresher structure Android project bullets?</string>
+    <string name="assistant_starter_2">What should I revise for an entry-level Kotlin interview?</string>
 
     <string name="interview_title">Typed Mock Interview</string>
     <string name="interview_placeholder_body">Role/difficulty selection, typed answers, curated fallback questions, and AI evaluation arrive in Phase 7.</string>

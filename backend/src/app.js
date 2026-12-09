@@ -7,6 +7,7 @@ import { createAiRateLimiter } from './middleware/aiRateLimit.js';
 import { createErrorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { createOptionalAuth, createRequireAuth } from './middleware/requireAuth.js';
 import { requestIdMiddleware } from './middleware/requestId.js';
+import { createAiRouter } from './modules/ai/ai.routes.js';
 import { createApplicationsRouter } from './modules/applications/applications.routes.js';
 import { createHealthRouter } from './modules/health/health.routes.js';
 import { createJobsRouter } from './modules/jobs/jobs.routes.js';
@@ -89,6 +90,13 @@ export function createApp({
         maxResumeFileSizeBytes: envConfig.maxResumeFileSizeBytes,
         extractText: extractPdfText
       })
+    );
+  }
+
+  if (geminiService) {
+    app.use(
+      `${envConfig.apiBasePath}/ai`,
+      createAiRouter({ requireAuth, aiRateLimiter, geminiService })
     );
   }
 
