@@ -48,11 +48,8 @@ ksp {
 }
 
 dependencies {
-    // Android Splash Screen
-    implementation("androidx.core:core-splashscreen:1.2.0")
-
-    // ViewPager2 for onboarding
-    implementation("androidx.viewpager2:viewpager2:1.1.0")
+    implementation(libs.androidx.core.splashscreen)
+    implementation(libs.androidx.viewpager2)
 
     implementation(libs.androidx.activity.ktx)
     implementation(libs.androidx.appcompat)
