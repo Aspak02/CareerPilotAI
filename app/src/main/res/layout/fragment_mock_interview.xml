@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -12,6 +12,7 @@
         android:orientation="vertical"
         android:padding="@dimen/cp_spacing_md">
 
+        <!-- Advisory Banner -->
         <com.google.android.material.card.MaterialCardView
             style="@style/Widget.CareerPilot.Card"
             android:layout_width="match_parent"
@@ -38,20 +39,24 @@
                 <TextView
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/cp_spacing_sm"
-                    android:text="@string/interview_title"
-                    android:textAppearance="@style/TextAppearance.CareerPilot.Headline" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/cp_spacing_xs"
-                    android:text="@string/interview_placeholder_body"
-                    android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
+                    android:text="@string/interview_disclaimer"
+                    android:textColor="@color/cp_text_primary"
+                    android:textSize="13sp" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/interviewBusyBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_sm"
+            android:indeterminate="true"
+            android:visibility="gone" />
+
+        <!-- Setup Card -->
         <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardInterviewSetup"
             style="@style/Widget.CareerPilot.Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -63,20 +68,256 @@
                 android:orientation="vertical"
                 android:padding="@dimen/cp_card_padding">
 
-                <TextView
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/interview_role_sample"
-                    android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
+                    android:hint="@string/interview_role_label">
+
+                    <AutoCompleteTextView
+                        android:id="@+id/actvInterviewRole"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:inputType="none" />
+                </com.google.android.material.textfield.TextInputLayout>
 
                 <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_md"
+                    android:text="@string/interview_difficulty_label"
+                    android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipGroupDifficulty"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="@dimen/cp_spacing_xs"
-                    android:text="@string/interview_disclaimer"
-                    android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDiffEntry"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/interview_difficulty_entry" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDiffIntermediate"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/interview_difficulty_intermediate" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/chipDiffAdvanced"
+                        style="@style/Widget.Material3.Chip.Filter"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/interview_difficulty_advanced" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStartInterview"
+                    style="@style/Widget.CareerPilot.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_md"
+                    android:backgroundTint="@color/cp_ai_accent"
+                    android:text="@string/interview_start" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
-    </LinearLayout>
-</ScrollView>
 
+        <!-- Active Session Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardActiveSession"
+            style="@style/Widget.CareerPilot.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_md"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/cp_card_padding">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/txtQuestionProgress"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/cp_primary"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/txtQuestionFocus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_ai"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:textColor="@color/cp_ai_accent"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/txtQuestionPrompt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_sm"
+                    android:lineSpacingExtra="4dp"
+                    android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/tilTypedAnswer"
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_md"
+                    android:hint="@string/interview_answer_hint">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etTypedAnswer"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="top"
+                        android:inputType="textMultiLine|textCapSentences"
+                        android:maxLength="3000"
+                        android:minLines="4" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_sm"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnSaveAnswer"
+                        style="@style/Widget.CareerPilot.Button.Primary"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/interview_submit_answer" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnNextQuestion"
+                        style="@style/Widget.CareerPilot.Button.Secondary"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/cp_spacing_xs"
+                        android:text="@string/interview_next_question" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnEvaluateSession"
+                    style="@style/Widget.CareerPilot.Button.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_sm"
+                    android:backgroundTint="@color/cp_ai_accent"
+                    android:text="@string/interview_evaluate" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Evaluation Result Card -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/cardEvaluation"
+            style="@style/Widget.CareerPilot.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_md"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/cp_card_padding">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/interview_evaluation_title"
+                    android:textAppearance="@style/TextAppearance.CareerPilot.Headline"
+                    android:textSize="18sp" />
+
+                <TextView
+                    android:id="@+id/txtEvalSummary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_sm"
+                    android:textColor="@color/cp_text_primary" />
+
+                <TextView
+                    android:id="@+id/txtEvalDetails"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_sm"
+                    android:lineSpacingExtra="4dp"
+                    android:textAppearance="@style/TextAppearance.CareerPilot.Body" />
+
+                <TextView
+                    android:id="@+id/txtEvalDisclaimer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_md"
+                    android:textColor="@color/cp_warning_text"
+                    android:textSize="12sp"
+                    android:textStyle="italic" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnStartAnother"
+                    style="@style/Widget.CareerPilot.Button.Secondary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/cp_spacing_md"
+                    android:text="@string/interview_new_session" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Past Sessions History -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/cp_spacing_lg"
+            android:layout_marginBottom="@dimen/cp_spacing_xs"
+            android:text="@string/interview_history_title"
+            android:textAppearance="@style/TextAppearance.CareerPilot.SectionTitle" />
+
+        <include
+            android:id="@+id/includeLoading"
+            layout="@layout/view_state_loading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <include
+            android:id="@+id/includeEmpty"
+            layout="@layout/view_state_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <include
+            android:id="@+id/includeError"
+            layout="@layout/view_state_error"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvInterviewHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:nestedScrollingEnabled="false" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

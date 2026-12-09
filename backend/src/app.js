@@ -10,6 +10,7 @@ import { requestIdMiddleware } from './middleware/requestId.js';
 import { createAiRouter } from './modules/ai/ai.routes.js';
 import { createApplicationsRouter } from './modules/applications/applications.routes.js';
 import { createHealthRouter } from './modules/health/health.routes.js';
+import { createInterviewsRouter } from './modules/interviews/interviews.routes.js';
 import { createJobsRouter } from './modules/jobs/jobs.routes.js';
 import { createResumesRouter } from './modules/resumes/resumes.routes.js';
 import { createUsersRouter } from './modules/users/users.routes.js';
@@ -30,6 +31,7 @@ export function createApp({
   applicationsRepository = null,
   resumesRepository = null,
   resumeStorage = null,
+  interviewsRepository = null,
   geminiService = null,
   extractPdfText = undefined,
   registerRoutes = null
@@ -97,6 +99,12 @@ export function createApp({
     app.use(
       `${envConfig.apiBasePath}/ai`,
       createAiRouter({ requireAuth, aiRateLimiter, geminiService })
+    );
+  }
+  if (interviewsRepository) {
+    app.use(
+      `${envConfig.apiBasePath}/interviews`,
+      createInterviewsRouter({ requireAuth, aiRateLimiter, interviewsRepository, geminiService })
     );
   }
 

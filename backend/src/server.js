@@ -4,6 +4,7 @@ import { createFirebaseTokenVerifier } from './config/firebase.js';
 import { checkDatabaseHealth, createPool } from './database/pool.js';
 import { createGeminiService } from './modules/ai/geminiClient.js';
 import { createApplicationsRepository } from './modules/applications/applications.repository.js';
+import { createInterviewsRepository } from './modules/interviews/interviews.repository.js';
 import { createJobsRepository } from './modules/jobs/jobs.repository.js';
 import { createPrivateResumeStorage } from './modules/resumes/resumeStorage.js';
 import { createResumesRepository } from './modules/resumes/resumes.repository.js';
@@ -19,6 +20,7 @@ const usersRepository = createUsersRepository(pool);
 const jobsRepository = createJobsRepository(pool);
 const applicationsRepository = createApplicationsRepository(pool);
 const resumesRepository = createResumesRepository(pool);
+const interviewsRepository = createInterviewsRepository(pool);
 const resumeStorage = createPrivateResumeStorage(env.resumeStoragePath);
 const geminiService = createGeminiService({
   apiKey: env.geminiApiKey,
@@ -35,6 +37,7 @@ const app = createApp({
   applicationsRepository,
   resumesRepository,
   resumeStorage,
+  interviewsRepository,
   geminiService
 });
 

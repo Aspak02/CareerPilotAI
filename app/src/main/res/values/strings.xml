@@ -202,9 +202,25 @@
     <string name="assistant_starter_2">What should I revise for an entry-level Kotlin interview?</string>
 
     <string name="interview_title">Typed Mock Interview</string>
-    <string name="interview_placeholder_body">Role/difficulty selection, typed answers, curated fallback questions, and AI evaluation arrive in Phase 7.</string>
-    <string name="interview_role_sample">Role: Android Developer Intern • Difficulty: Entry</string>
-    <string name="interview_disclaimer">Constructive practice feedback only — never predicts interview selection.</string>
+    <string name="interview_disclaimer">Constructive practice feedback only — never predicts interview selection or hiring outcomes.</string>
+    <string name="interview_role_label">Target Role Category</string>
+    <string name="interview_difficulty_label">Difficulty</string>
+    <string name="interview_difficulty_entry">Entry</string>
+    <string name="interview_difficulty_intermediate">Intermediate</string>
+    <string name="interview_difficulty_advanced">Advanced</string>
+    <string name="interview_start">Start Typed Interview</string>
+    <string name="interview_question_progress">Question %1$d of %2$d</string>
+    <string name="interview_answer_hint">Type your answer clearly…</string>
+    <string name="interview_submit_answer">Save Answer</string>
+    <string name="interview_next_question">Next Question</string>
+    <string name="interview_evaluate">Evaluate Session</string>
+    <string name="interview_new_session">Start Another</string>
+    <string name="interview_evaluation_title">Practice Evaluation</string>
+    <string name="interview_history_title">Past Practice Sessions</string>
+    <string name="interview_auth_required">Sign in with Firebase and connect the backend to run and save typed mock interviews.</string>
+    <string name="interview_answer_empty">Please type an answer before saving.</string>
+    <string name="interview_empty_history_title">No mock interviews yet</string>
+    <string name="interview_empty_history_body">Choose a role and difficulty above to start a typed practice session.</string>
 
     <!-- Reusable State Views -->
     <string name="state_loading_default">Loading workspace…</string>

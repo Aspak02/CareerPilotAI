@@ -8,11 +8,13 @@ import com.example.careerpilotai.data.local.AppPreferences
 import com.example.careerpilotai.data.local.db.CareerPilotDatabase
 import com.example.careerpilotai.data.remote.AiApiService
 import com.example.careerpilotai.data.remote.ApplicationsApiService
+import com.example.careerpilotai.data.remote.InterviewsApiService
 import com.example.careerpilotai.data.remote.JobsApiService
 import com.example.careerpilotai.data.remote.ResumesApiService
 import com.example.careerpilotai.data.remote.UserApiService
 import com.example.careerpilotai.data.repository.AiRepository
 import com.example.careerpilotai.data.repository.ApplicationsRepository
+import com.example.careerpilotai.data.repository.InterviewsRepository
 import com.example.careerpilotai.data.repository.JobsRepository
 import com.example.careerpilotai.data.repository.ResumesRepository
 import com.example.careerpilotai.data.repository.UserRepository
@@ -43,6 +45,9 @@ class CareerPilotApp : Application() {
     lateinit var aiRepository: AiRepository
         private set
 
+    lateinit var interviewsRepository: InterviewsRepository
+        private set
+
     override fun onCreate() {
         super.onCreate()
         appPreferences = AppPreferences(this)
@@ -56,11 +61,13 @@ class CareerPilotApp : Application() {
         val applicationsApiService = retrofit.create(ApplicationsApiService::class.java)
         val resumesApiService = retrofit.create(ResumesApiService::class.java)
         val aiApiService = retrofit.create(AiApiService::class.java)
+        val interviewsApiService = retrofit.create(InterviewsApiService::class.java)
 
         userRepository = UserRepository(userApiService, dao)
         jobsRepository = JobsRepository(jobsApiService, dao, authGateway)
         applicationsRepository = ApplicationsRepository(applicationsApiService, dao, authGateway)
         resumesRepository = ResumesRepository(resumesApiService)
         aiRepository = AiRepository(aiApiService)
+        interviewsRepository = InterviewsRepository(interviewsApiService)
     }
 }
