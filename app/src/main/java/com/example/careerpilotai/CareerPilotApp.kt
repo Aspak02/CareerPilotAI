@@ -8,9 +8,11 @@ import com.example.careerpilotai.data.local.AppPreferences
 import com.example.careerpilotai.data.local.db.CareerPilotDatabase
 import com.example.careerpilotai.data.remote.ApplicationsApiService
 import com.example.careerpilotai.data.remote.JobsApiService
+import com.example.careerpilotai.data.remote.ResumesApiService
 import com.example.careerpilotai.data.remote.UserApiService
 import com.example.careerpilotai.data.repository.ApplicationsRepository
 import com.example.careerpilotai.data.repository.JobsRepository
+import com.example.careerpilotai.data.repository.ResumesRepository
 import com.example.careerpilotai.data.repository.UserRepository
 
 class CareerPilotApp : Application() {
@@ -33,6 +35,9 @@ class CareerPilotApp : Application() {
     lateinit var applicationsRepository: ApplicationsRepository
         private set
 
+    lateinit var resumesRepository: ResumesRepository
+        private set
+
     override fun onCreate() {
         super.onCreate()
         appPreferences = AppPreferences(this)
@@ -44,9 +49,11 @@ class CareerPilotApp : Application() {
         val userApiService = retrofit.create(UserApiService::class.java)
         val jobsApiService = retrofit.create(JobsApiService::class.java)
         val applicationsApiService = retrofit.create(ApplicationsApiService::class.java)
+        val resumesApiService = retrofit.create(ResumesApiService::class.java)
 
         userRepository = UserRepository(userApiService, dao)
         jobsRepository = JobsRepository(jobsApiService, dao, authGateway)
         applicationsRepository = ApplicationsRepository(applicationsApiService, dao, authGateway)
+        resumesRepository = ResumesRepository(resumesApiService)
     }
 }

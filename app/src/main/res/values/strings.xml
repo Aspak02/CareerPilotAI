@@ -161,12 +161,32 @@
     <string name="profile_sign_out">Sign Out</string>
     <string name="profile_replay_onboarding">Replay Onboarding</string>
 
-    <!-- Feature Placeholders -->
+    <!-- Resume AI -->
     <string name="resume_title">Resume AI Feedback</string>
-    <string name="resume_placeholder_body">PDF upload, private server-side text extraction, and Gemini JSON feedback will be implemented in Phase 5.</string>
-    <string name="resume_rubric_title">Transparent 100-Point Rubric (Preview)</string>
+    <string name="resume_pick_pdf">Select PDF Resume (Max 5 MB)</string>
+    <string name="resume_target_role_hint">Optional target role (e.g. Android Developer Intern)</string>
+    <string name="resume_history_title">Uploaded Resumes</string>
+    <string name="resume_analyze_action">Analyze</string>
+    <string name="resume_view_feedback_action">View Feedback</string>
+    <string name="resume_delete_action">Delete</string>
+    <string name="resume_delete_confirm_title">Delete resume?</string>
+    <string name="resume_delete_confirm_message">This permanently deletes the PDF file and its AI analysis from the server.</string>
+    <string name="resume_deleted_toast">Resume deleted.</string>
+    <string name="resume_uploaded_toast">Resume PDF uploaded privately.</string>
+    <string name="resume_empty_title">No resumes uploaded yet</string>
+    <string name="resume_empty_body">Select a text-based PDF resume (up to 5 MB) to store privately and request AI feedback.</string>
+    <string name="resume_auth_required">Sign in with Firebase and connect the backend to upload and analyze PDF resumes.</string>
+    <string name="resume_rubric_title">Transparent 100-Point Rubric</string>
+    <string name="resume_score_format">%1$d / 100</string>
+    <string name="resume_score_note">CareerPilot guideline-based estimate — not an ATS score or hiring prediction.</string>
+    <string name="resume_summary_label">Summary</string>
+    <string name="resume_strengths_label">Strengths</string>
+    <string name="resume_improvements_label">Improvements</string>
+    <string name="resume_skills_label">Skills Found</string>
+    <string name="resume_missing_label">Missing or Unclear</string>
+    <string name="resume_edits_label">Suggested Edits (Drafts — Verify Facts)</string>
     <string name="resume_rubric_summary">• Contact &amp; profile clarity: 10\n• Education clarity: 10\n• Skills relevance: 15\n• Project/experience evidence: 25\n• Achievement evidence: 15\n• Readability &amp; structure: 15\n• Links &amp; completeness: 10</string>
-    <string name="resume_privacy_note">Disclosure: Resume text will be sent to an external AI provider only when you request analysis. Labelled as a guideline-based estimate, not an ATS score.</string>
+    <string name="resume_privacy_note">Disclosure: Your PDF is stored privately. Extracted text is sent to Gemini only when you tap Analyze.</string>
 
     <string name="assistant_title">Career Assistant</string>
     <string name="assistant_placeholder_body">Server-side Gemini career Q&amp;A with rate limits and timeouts will be wired in Phase 6.</string>

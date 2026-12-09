@@ -2,8 +2,11 @@ import { createApp } from './app.js';
 import { env } from './config/env.js';
 import { createFirebaseTokenVerifier } from './config/firebase.js';
 import { checkDatabaseHealth, createPool } from './database/pool.js';
+import { createGeminiService } from './modules/ai/geminiClient.js';
 import { createApplicationsRepository } from './modules/applications/applications.repository.js';
 import { createJobsRepository } from './modules/jobs/jobs.repository.js';
+import { createPrivateResumeStorage } from './modules/resumes/resumeStorage.js';
+import { createResumesRepository } from './modules/resumes/resumes.repository.js';
 import { createUsersRepository } from './modules/users/users.repository.js';
 
 const pool = createPool(env.databaseUrl);
@@ -15,6 +18,13 @@ const verifyIdToken = createFirebaseTokenVerifier({
 const usersRepository = createUsersRepository(pool);
 const jobsRepository = createJobsRepository(pool);
 const applicationsRepository = createApplicationsRepository(pool);
+const resumesRepository = createResumesRepository(pool);
+const resumeStorage = createPrivateResumeStorage(env.resumeStoragePath);
+const geminiService = createGeminiService({
+  apiKey: env.geminiApiKey,
+  model: env.geminiModel,
+  timeoutMs: env.aiTimeoutMs
+});
 
 const app = createApp({
   envConfig: env,
@@ -22,7 +32,10 @@ const app = createApp({
   verifyIdToken,
   usersRepository,
   jobsRepository,
-  applicationsRepository
+  applicationsRepository,
+  resumesRepository,
+  resumeStorage,
+  geminiService
 });
 
 const server = app.listen(env.port, () => {
